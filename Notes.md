@@ -180,15 +180,15 @@ Step9- service apache2 stop
 
 / - The top-level directory is the root file system and contains all the files required to boot the operating system before other file systems are mounted, as well as the file required to boot other file systems. After boot, all of the other file system are mounted are standard mount points as sub directories of the root.
 
-/bin- contains essential commands. 
-/boot- consists of the static boot loader, kernel executable, and files required to boot the Linux OS. 
-/dev - contains device files to facilitate access to every hardware device attached to the system. 
-/etc- local system configuration files. configuration files for installed applications may be saved here as well.
- /home- Each user on the system has a sub directory here for the storage.
- /lib- Shared library files that are required for system boot. 
-/mnt- Temporary mount point for regular file system. 
-/opt- optional files such as third-party tools can be saved here. 
-/root- The home directory for the root user. 
-/sbin- The directory contains executable used for system administration(binary system files). 
-/tmp- The operating system and many programs use this directory to store temporary files. This directory is generally cleared upon system boot and may be deleted at other times without any warning.
+1) bin:--> contains essential commands. 
+2) boot:-->consists of the static boot loader, kernel executable, and files required to boot the Linux OS. 
+3) dev:-->contains device files to facilitate access to every hardware device attached to the system. 
+4) etc:-->local system configuration files. configuration files for installed applications may be saved here as well.
+5) home:-->Each user on the system has a sub directory here for the storage.
+6) lib:-->Shared library files that are required for system boot. 
+7) mnt:-->Temporary mount point for regular file system. 
+8) opt:-->optional files such as third-party tools can be saved here. 
+9) root:-->The home directory for the root user. 
+10) sbin:-->The directory contains executable used for system administration(binary system files). 
+11) tmp:-->The operating system and many programs use this directory to store temporary files. This directory is generally cleared upon system boot and may be deleted at other times without any warning.
 
