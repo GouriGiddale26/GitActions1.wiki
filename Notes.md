@@ -193,6 +193,7 @@ Step9- service apache2 stop
 10) sbin:-->The directory contains executable used for system administration(binary system files). 
 11) tmp:-->The operating system and many programs use this directory to store temporary files. This directory is generally cleared upon system boot and may be deleted at other times without any warning.
 
+DAY 6
 GITHUB COMMANDS : 
 1. Initializes a new Git repository in your local folder. Run this inside the folder that
 contains your webpage.
@@ -312,32 +313,14 @@ def status():
 stages = ["Build", "Test", "Deploy"]
 results = ["Success", "Failed", "Running", "Queued"]
 
-pipeline_data = {
- "pipeline_id": random.randint(1000, 9999),
- "project": "DevOps-Demo",
- "status": random.choice(results),
- "last_run": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
- "stages": {
- stage: random.choice(results) for stage in stages
- }
-}
-return jsonify(pipeline_data)
 if name == "main":
 app.run(host="0.0.0.0", port=5000)
 
-requirements.txt
+requirements.txt : 
 Flask==2.3.2
+
 .github/workflows/docker-buid.yml
-pipeline_data = {
- "pipeline_id": random.randint(1000, 9999),
- "project": "DevOps-Demo",
- "status": random.choice(results),
- "last_run": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
- "stages": {
- stage: random.choice(results) for stage in stages
- }
-}
-return jsonify(pipeline_data)
+
 name: Docker CI/CD
 on:
 push:
@@ -345,30 +328,9 @@ branches: [main] # Triggers when pushing to the main branch
 jobs:
 build-and-push:
 runs-on: ubuntu-latest
-Save Docker name and password in Secrets
-Secret Name Value
-DOCKER_USERNAME uname
-DOCKER_PASSWORD (your Docker password or token)
-steps:
-- name: Checkout source code
- uses: actions/checkout@v3
-- name: Set up Docker Buildx
- uses: docker/setup-buildx-action@v3
-- name: Log in to Docker Hub
- uses: docker/login-action@v3
- with:
- username: ${{ secrets.DOCKER_USERNAME }} # -> tenet00
- password: ${{ secrets.DOCKER_PASSWORD }} # -> DOCKER?/TENET^NOTREALLY (as
-secret)
-- name: Build and push Docker image
- uses: docker/build-push-action@v5
- with:
- context: .
- push: true
- tags: tenet00/testforactions:latest
 
 Save Docker name and password in Secrets
-Secret Name Value
+Secret Name     : Value
 DOCKER_USERNAME : uname
 DOCKER_PASSWORD : (your Docker password or token)
 
