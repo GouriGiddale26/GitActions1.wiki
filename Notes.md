@@ -93,17 +93,17 @@ git config --list  git config --global user.name "My github username"
 5) Copy paste the swan command new instances
 6) docker node ls
 
-GIT: Git is a distributed version control system used to track changes in source code during software development. It allows multiple developers to work on project simultaneously, manage code history ,collaborate efficiently.
+Git :--> git it a distributed version control system used to track changes in source code during software development. It allow multiple developers to work on a project simultaneously mange code history and collaboration efficiently.
 
-GIT HUB: GitHub is a cloud-based platform that hosts Git repositories and provides tools for collaboration ,version control ,and project management. It supports features like pull requests ,issues ,and GitHub actions for CI/CD.
+GitHub :--> GitHub is a cloud based platform that hosts git repositories and provides tools for collaboration, version control and project management . It supports features like pull requests, issues, and GitHub Actions for CI/CD.
 
-DOCKER: Docker is a platform that enables developers to package applications into containers-lightweight ,portable ,and self-sufficient units that include everything needed to run the applications (code, runtime, libraries, etc..).
+Docker :--> Docker is a platform that enables developers to package applications into containers-lightweight, portable, and self-sufficient units that include everything needed to run the application (code, runtime, libraries, etc..).
 
-VIRTUALIZATION: Virtualization is the process of creating virtual instances of computing resources, such as operating system ,servers ,or storage, on a single physical hardware system using a hypervisor.
+Virtualization :--> Virtualization is the process of creating virtual instances of computing resources, such as operating systems, servers, or storage, on a single physical hardware system using a hypervisor.
 
-CONTAINER: A container is a lightweight, portable, and isolated environment that runs a piece of software and all its dependencies. Unlike virtual machines, containers share the host OS kernel, making then faster and more resources efficient.
+Container :--> A container is a lightweight, portable, and isolated environment that runs a piece of software and all its dependencies. Unlike virtual machines, containers share the host OS kernel, making them faster and more resource-efficient.
 
-HYPERVISOR A hypervisor (also called a Virtual Machine Monitor or VMM) is a software layer that enables the creation and management of Virtual Machines (VMs) by allocating physical resources to each VM.
+Hypervisor :--> A hypervisor (also called a virtual Machine monitor or VMM) is a software layer that enables the creation and management of virtual machines (VMs) by allocating physical resources to each VM.
 
 SPLINTER CODE name: Super-Linter
 
@@ -146,9 +146,10 @@ HTML CODE :
 
 <title>Welcome</title>
 Welcome
-VS CODE: 1)first create a folder name "micro services".
- 2)In VS code, click on a file.
- 3)click on "open folder". 
+VS CODE:
+1)first create a folder name "micro services".
+2)In VS code, click on a file.
+3)click on "open folder". 
 4)then select the folder "micro services". 
 5)Click the extension 
 6)and search there "go". 
@@ -192,3 +193,242 @@ Step9- service apache2 stop
 10) sbin:-->The directory contains executable used for system administration(binary system files). 
 11) tmp:-->The operating system and many programs use this directory to store temporary files. This directory is generally cleared upon system boot and may be deleted at other times without any warning.
 
+GITHUB COMMANDS : 
+1. Initializes a new Git repository in your local folder. Run this inside the folder that
+contains your webpage.
+git init
+
+2. Sets your Git identity. Required once per machine.
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+
+3. Adds all modified/created files to the staging area (prepares them to be committed).
+git add .
+
+4. Commits the changes with a message (a snapshot of your current work)
+git commit -m "Your commit message"
+
+5. Links your local repo to GitHub remote repo. Replace with your actual repo URL.
+git remote add origin https://github.com/yourusername/your-repo.git
+
+6. Verifies the connected remote repository.
+git remote -v
+
+7. Pushes your local code to GitHub’s main branch for the first time (the -u links your
+local and remote branch).
+git push -u origin main
+
+8. Pushes changes after the initial -u is set.
+git push
+
+9. Pulls the latest code from GitHub into your local project. Resolves if others have
+updated the repo.
+git pull
+
+10. Downloads a GitHub repo to your local system.
+git clone https://github.com/username/repo.git
+
+11. Shows the status of your files (tracked, modified, untracked).
+git status
+
+12. Shows commit history.
+git log
+
+13. Shows the changes between commits or your working directory and the last commit.
+git diff
+
+14. Lists all branches and highlights the current one.
+git branch
+
+15. Creates a new branch.
+git branch branch_name
+
+16. Switches to another branch.
+git checkout branch_name
+
+17. Merges another branch into your current branch.
+git merge branch_name
+
+18. Discards changes in the working directory (uncommitted).
+git restore filename
+
+19. Unstages a file (removes it from staging area)
+git reset HEAD filename
+
+20. Resets the entire project to the last commit (DANGEROUS!).
+git reset --hard
+
+21. Temporarily saves your work and resets working directory.
+git stash
+
+22. Restores the saved stash.
+git stash pop
+
+23. Tags a version release (useful in production).
+git tag v1.0
+
+Example Flow to Upload Your Webpage to GitHub
+cd your-project-folder
+git init
+git add .
+git commit -m "Initial commit"
+git remote add origin https://github.com/username/repo-name.git
+git branch -M main
+git push -u origin main
+
+GitHub Container Registry (GHCR) using GitHub Actions
+Docker file:
+FROM python:3.9-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+COPY . .
+EXPOSE 5000
+CMD ["python", "app.py"]
+GitHub Container Registry (GHCR) using GitHub
+Actions
+Docker file:
+FROM python:3.9-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+COPY . .
+EXPOSE 5000
+CMD ["python", "app.py"]
+
+app.py
+from flask import Flask, jsonify
+import datetime
+import random
+app = Flask(name)
+@app.route("/")
+def home():
+return "
+
+🚀DevOps Dashboard API
+Try /status to see CI/CD pipeline info.
+@app.route("/status")
+def status():
+stages = ["Build", "Test", "Deploy"]
+results = ["Success", "Failed", "Running", "Queued"]
+
+pipeline_data = {
+ "pipeline_id": random.randint(1000, 9999),
+ "project": "DevOps-Demo",
+ "status": random.choice(results),
+ "last_run": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+ "stages": {
+ stage: random.choice(results) for stage in stages
+ }
+}
+return jsonify(pipeline_data)
+if name == "main":
+app.run(host="0.0.0.0", port=5000)
+
+requirements.txt
+Flask==2.3.2
+.github/workflows/docker-buid.yml
+pipeline_data = {
+ "pipeline_id": random.randint(1000, 9999),
+ "project": "DevOps-Demo",
+ "status": random.choice(results),
+ "last_run": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+ "stages": {
+ stage: random.choice(results) for stage in stages
+ }
+}
+return jsonify(pipeline_data)
+name: Docker CI/CD
+on:
+push:
+branches: [main] # Triggers when pushing to the main branch
+jobs:
+build-and-push:
+runs-on: ubuntu-latest
+Save Docker name and password in Secrets
+Secret Name Value
+DOCKER_USERNAME uname
+DOCKER_PASSWORD (your Docker password or token)
+steps:
+- name: Checkout source code
+ uses: actions/checkout@v3
+- name: Set up Docker Buildx
+ uses: docker/setup-buildx-action@v3
+- name: Log in to Docker Hub
+ uses: docker/login-action@v3
+ with:
+ username: ${{ secrets.DOCKER_USERNAME }} # -> tenet00
+ password: ${{ secrets.DOCKER_PASSWORD }} # -> DOCKER?/TENET^NOTREALLY (as
+secret)
+- name: Build and push Docker image
+ uses: docker/build-push-action@v5
+ with:
+ context: .
+ push: true
+ tags: tenet00/testforactions:latest
+
+Save Docker name and password in Secrets
+Secret Name Value
+DOCKER_USERNAME : uname
+DOCKER_PASSWORD : (your Docker password or token)
+
+Hosting :
+https://railway.app
+https://render.com
+
+DAY 7
+🔁CI (Continuous Integration)
+A development practice where developers frequently merge code changes into a shared
+repository. Each merge triggers automated builds and tests to detect issues early.
+🚀CD (Continuous Deployment / Continuous Delivery)
+
+🔄Pipeline
+A set of automated steps to build, test, and deploy code. It defines the flow from code
+commit to production deployment, often consisting of multiple stages (build → test →
+deploy).
+
+🐳Docker Hub
+A cloud-based registry service by Docker where users can find, share, store, and manage
+Docker container images.
+
+🔒Private Registries
+Docker image repositories that are not public. Organizations use them to securely store
+and distribute proprietary images (e.g., Amazon ECR, GitHub Container Registry, Harbor).
+
+📤📥Pushing and Pulling Images
+Push: Upload a local Docker image to a remote registry.
+Pull: Download a Docker image from a registry to your local machine.
+
+🏗Multi-Stage Builds
+A Dockerfile technique where multiple FROM instructions are used to create cleaner,
+smaller images by separating build and runtime environments. Great for optimizing image
+size and security.
+
+GitHub Actions Basics
+Workflows: YAML files that define automated processes (CI/CD).
+Jobs: A group of steps that run in the same environment.
+Steps: Individual tasks like checking out code, installing dependencies, or running tests.
+Triggers: Events that initiate workflows, like push , pull_request , or schedule .
+
+Docker Deployment Methods
+Local Deployment: Running Docker containers on your development machine or onprem servers.
+Cloud Deployment: Deploying containers on cloud platforms (AWS, Azure, GCP)
+using services like ECS, AKS, GKE, or AppRunner.
+
+🟢🔵Blue-Green Deployment
+Maintains two environments (Blue and Green). One is live while the other is idle. You
+deploy to the idle one and switch traffic to it once verified, ensuring zero downtime.
+
+🐤Canary Deployment
+Releases new updates to a small subset of users before rolling it out to everyone. It’s a
+way to test in production without impacting all users.
+
+🔁Rolling Deployment
+Updates instances in batches without downtime. Gradually replaces old versions with
+new ones, reducing risk while keeping the system available.
+
+☁️Cloud Provisioning Basics
+EC2 (Elastic Compute Cloud): A virtual server in AWS used to run applications.
+Firewall Rules: Security rules that control inbound/outbound traffic to instances.
+Ports: Communication endpoints (e.g., port 80 for HTTP, 443 for HTTPS, 22 for SSH)
+that must be open for specific services to work.
